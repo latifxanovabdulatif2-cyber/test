@@ -1,0 +1,73 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CS 3D: Desert City — Mobile & PC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="canvasWrap"></div>
+  <div id="crosshair">+</div>
+  <div id="hitFlash"></div>
+
+  <div id="hud">
+    <div class="box"><span>JON</span><strong id="hpText">100</strong></div>
+    <div class="box"><span>AVTOMAT</span><strong id="weaponText">1: AK-47</strong></div>
+    <div class="box"><span>O'Q</span><strong id="ammoText">30 / 150</strong></div>
+    <div class="box"><span>BOMBA</span><strong id="nadeText">3</strong></div>
+    <div class="box"><span>SHERIK</span><strong id="alliesText">4</strong></div>
+    <div class="box"><span>TERROR</span><strong id="botsText">8</strong></div>
+    <div class="box"><span>BALL</span><strong id="scoreText">0</strong></div>
+  </div>
+
+  <div id="weaponBar">
+    <button class="w-slot active" id="ws0" onclick="equipWeapon(0)">1: AK-47</button>
+    <button class="w-slot" id="ws1" onclick="equipWeapon(1)">2: M4A1</button>
+    <button class="w-slot" id="ws2" onclick="equipWeapon(2)">3: P90</button>
+    <button class="w-slot" id="ws3" onclick="equipWeapon(3)">4: SHOTGUN</button>
+    <button class="w-slot" id="ws4" onclick="equipWeapon(4)">5: AWP</button>
+  </div>
+
+  <div id="mobileControls">
+    <div class="move-pad">
+      <button class="t-btn" id="btnUp">▲</button>
+      <div class="mid-row">
+        <button class="t-btn" id="btnLeft">◀</button>
+        <button class="t-btn" id="btnDown">▼</button>
+        <button class="t-btn" id="btnRight">▶</button>
+      </div>
+    </div>
+
+    <div class="action-pad">
+      <div class="sub-actions">
+        <button class="t-btn small" onclick="nextWeapon()">🔄 QUROL</button>
+        <button class="t-btn small" onclick="reloadGun()">🔁 O'QLASH</button>
+        <button class="t-btn small" onclick="triggerJump()">⬆️ SAKRA</button>
+      </div>
+      <div class="fire-row">
+        <button class="t-btn nade-btn" onclick="throwGrenade()">💣 BOMBA</button>
+        <button class="t-btn fire-btn" id="btnFire">🔥 OTISH</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="msgBox"></div>
+
+  <div id="startScreen">
+    <div class="card">
+      <div class="badge">COUNTER-STRIKE 3D • MOBILE & PC</div>
+      <h1>CS 3D: DESERT CITY</h1>
+      <p>Noutbuk mishkasida va telefon tugmalarida jang qiling — endi portlovchi bombalar ham bor!</p>
+      <button id="playBtn" onclick="startCSGame()">JANGNI BOSHLASH</button>
+      <div class="help">
+        💻 <b>Mishka</b> Qarab otish • <b>W A S D</b> Yurish • <b>G</b> Bomba • <b>1–5</b> Qurol • <b>R</b> O'qlash<br>
+        📱 <b>Chap tugmalar:</b> Yurish • <b>Ekran:</b> Qarash • <b>O'ng tugmalar:</b> Otish va Bomba
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
